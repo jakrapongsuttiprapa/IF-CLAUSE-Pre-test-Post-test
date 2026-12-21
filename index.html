@@ -690,6 +690,35 @@ body.lite #blitz .bz-card.in,body.lite .bz-count b{animation:none}
 .bub .bt{min-width:0;overflow-wrap:anywhere}
 #blitz:not(.hidden) ~ #chatFab{display:none}
 
+/* ===================== TYPE TRAINING (p14–p17) ===================== */
+.drill{position:relative;margin-top:34px;border-radius:30px;padding:clamp(18px,3vw,28px) clamp(14px,3vw,28px);background:linear-gradient(180deg,#FFFFFF,#FFF9EC);border:2px solid #F1DDA8;box-shadow:0 0 0 6px #FFFDF6,0 0 0 8px #F1DDA8,0 30px 60px -40px #B7831F}
+.dr-head{display:flex;gap:16px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.dr-k{display:inline-block;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;background:#FFF1CC;color:#8A5A0E;border:1px solid #F3D58A}
+.drill h2{margin:8px 0 2px;font-family:var(--fd);font-weight:800;font-size:clamp(34px,5.5vw,54px);line-height:1;color:#2A1A6E;letter-spacing:.5px}
+.drill h2::after{content:'';display:block;width:120px;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#0E9F8E 0 25%,#E8484B 25% 50%,#6A4CF0 50% 75%,#2563EB 75%)}
+.dr-head p{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.dr-modes{display:flex;flex-wrap:wrap;gap:6px;max-width:470px;justify-content:flex-end}
+.dr-modes span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;border:1.5px solid #EADFC4;color:#5B5480}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1020px){.dgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.dgrid{grid-template-columns:1fr}.dr-modes{justify-content:flex-start}}
+.dcard{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:2px solid var(--kc);box-shadow:0 16px 30px -22px var(--kc);transition:transform .2s}
+.dcard:hover{transform:translateY(-3px)}
+.dcard.k0{--kl:#E3F7F3}.dcard.k1{--kl:#FFE9E9}.dcard.k2{--kl:#EEE9FF}.dcard.k3{--kl:#E6EEFF}
+.dtop{position:relative;padding:14px 16px 14px;color:#fff;background:var(--kc);background:linear-gradient(135deg,var(--kc),color-mix(in srgb,var(--kc) 70%,#000));overflow:hidden;min-height:96px}
+.dnum{position:absolute;right:8px;top:-22px;font-family:var(--fd);font-weight:800;font-size:124px;line-height:1;color:#ffffff2e}
+.dico{font-size:28px}
+.dt{font-family:var(--fd);font-weight:800;font-size:23px;line-height:1.1;margin-top:2px}
+.ds{font-size:14px;opacity:.92}
+.dform{margin:12px 14px 0;padding:7px 10px;border-radius:12px;background:var(--kl);color:var(--kc);font-family:var(--fd);font-weight:700;font-size:15px;text-align:center}
+.dbody{display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;flex:1}
+.dbody .btn{margin-top:auto}
+.dbar{height:8px;border-radius:5px;background:#F1ECE0;overflow:hidden}.dbar i{display:block;height:100%;background:var(--kc);border-radius:5px;transition:width .8s}
+.dcard.done .dtop::after{content:'✓ ผ่านแล้ว';position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;background:#fff;color:var(--kc);padding:2px 9px;border-radius:999px}
+.drh{background:#0E9F8E!important;color:#fff!important}
+.dcard .btn.b-mint{background:var(--kc)!important;color:#fff!important;border-color:var(--kc)!important}
+html,body{overflow-x:clip}
+
 </style>
 </head>
 <body>
@@ -767,6 +796,16 @@ body.lite #blitz .bz-card.in,body.lite .bz-count b{animation:none}
         <div class="closed-veil hidden" id="veil-post"><span>🔒 ครูยังไม่เปิดให้สอบ</span></div>
       </article>
     </div>
+
+    <section class="drill" id="drill" aria-labelledby="drTitle">
+      <div class="dr-head">
+        <div><span class="dr-k">ฝึกทีละแบบ · ก่อนไปแบบถัดไป · เฉพาะบนเว็บ</span><h2 id="drTitle">TYPE TRAINING</h2>
+        <p>แยกฝึก Zero · Type 1 · Type 2 · Type 3 แบบละ 12 ข้อ ไม่มีช้อยส์ ตรวจทีละข้อ ทำซ้ำได้ไม่จำกัด</p></div>
+        <div class="dr-modes" aria-label="รูปแบบแบบฝึก"><span>✍️ เติมกริยา</span><span>🧲 ลากคำ</span><span>🧱 ต่อบล็อก</span><span>🔍 หาจุดผิด</span><span>💬 แชท</span><span>📖 เรื่องสั้น</span><span>🃏 ปัดการ์ด</span><span>🔗 จับคู่</span><span>🔄 เขียนใหม่</span></div>
+      </div>
+      <div class="dgrid" id="dgrid"></div>
+      <div class="closed-veil hidden" id="veil-drill" style="border-radius:30px"><span>🔒 ครูยังไม่เปิด TYPE TRAINING</span></div>
+    </section>
 
     <section class="pzone" id="pzone"><i class="orn tl" data-orn></i><i class="orn tr" data-orn></i><i class="orn bl" data-orn></i><i class="orn br" data-orn></i>
       <div class="pz-head"><div class="pz-title">🏋️ PRACTICE ZONE<small>แบบฝึกหัด 6 ด่าน · ไม่มีช้อยส์ · ตรวจทีละข้อพร้อมเหตุผล · ทำซ้ำได้ไม่จำกัด</small></div></div>
@@ -1225,7 +1264,71 @@ const ARENA_T = {
 { const pre={p7:'R7',p8:'R8',p9:'R9',p10:'RA',p11:'RB',p12:'RC'};
   Object.values(ARENA_T).forEach(t=>{ if(pre[t.key]) t.ids=ARENA.filter(q=>q.id.slice(0,2)===pre[t.key]).map(q=>q.id); t.label='ด่าน '+t.no; t.arena=true; TESTS[t.key]=t; }); }
 
-if (typeof module !== 'undefined') module.exports = {BANK, SKILLS, TESTS, PRACTICE, PTESTS, ARENA, ARENA_T, BLITZ, KINDS};
+/* ================= TYPE TRAINING (ฝึกทีละแบบ Zero · 1 · 2 · 3 · เฉพาะบนเว็บ · ไม่ซ้ำกับชีท) ================= */
+const DRILL = [
+/* ---------- ZERO ---------- */
+{id:'D001',type:'fill',lv:1,sk:'T0',text:'If you ____ (shake) a can of soda, it sprays when you open it.',ans:['shake'],exp:'ความจริงเสมอ → Zero: If + V1, V1 (you → shake)'},
+{id:'D002',type:'fill',lv:1,sk:'T0',text:'Metal ____ (expand) if you heat it.',ans:['expands'],exp:'Zero: ผลเป็น V1 · ประธาน Metal (เอกพจน์) → expands'},
+{id:'D003',type:'drag',lv:1,sk:'T0',text:'If the sun ___, it ___ dark.',bank:['sets','gets','will get','set','got'],ans:['sets','gets'],exp:'เกิดทุกวัน = ความจริง → V1 ทั้ง 2 ฝั่ง (sets / gets)'},
+{id:'D004',type:'drag',lv:2,sk:'T0',text:'If people ___ too much sugar, they ___ weight.',bank:['eat','gain','will gain','ate','would gain'],ans:['eat','gain'],exp:'ข้อเท็จจริงทั่วไป → Zero: eat / gain'},
+{id:'D005',type:'order',lv:1,sk:'T0',scene:'🌱 ถ้าไม่รดน้ำต้นไม้ มันก็ตาย (ความจริง)',chunks:['If you',"don't water",'plants,','they','die.'],extra:["won't water",'will die.'],exp:'Zero: If + V1 (don\'t water), V1 (die)'},
+{id:'D006',type:'order',lv:2,sk:'T0',scene:'🧲 ถ้าเอาแม่เหล็กไปใกล้เหล็ก มันจะดูดเหล็ก',chunks:['If you','put','a magnet','near iron,','it','pulls','the iron.'],extra:['will pull','putted'],exp:'Zero: put (V1) / pulls (V1+s)'},
+{id:'D007',type:'errfix',lv:2,sk:'T0',text:'If you [A|will press] this key, the screen [B|turns] [C|off] [D|immediately].',ans:'A',fix:['press'],exp:'Zero (และทุกแบบ) ห้ามมี will ใน if-clause → If you press'},
+{id:'D008',type:'mfill',lv:2,sk:'T0',lines:[{w:'A',t:'Why is my ice cream so soft? 🍦'},{w:'B',t:'Because ice cream ____ (melt) if you ____ (leave) it outside the freezer.'}],ans:[['melts'],['leave']],exp:'ความจริงทางวิทยาศาสตร์ → melts / leave'},
+{id:'D009',type:'mfill',lv:3,sk:'T0',lines:[{w:'N',t:'In science class, the teacher explains a fact about plants. 🌿'},{w:'N',t:'"If plants ____ (not / get) sunlight, they ____ (turn) yellow."'}],ans:[["don't get"],['turn']],exp:'Zero: don\'t get (V1 ปฏิเสธ) / turn'},
+{id:'D010',type:'swipe',lv:1,sk:'T0',text:'If you put oil in water, it floats.',st:[['This is always true.',true],['It talks about one special day in the future.',false],["We can also say 'When you put oil in water, it floats.'",true]],exp:'Zero = ความจริงเสมอ ใช้ When แทน If ได้'},
+{id:'D011',type:'match',lv:2,sk:'T0',prompt:'จับคู่เหตุ → ผล (ความจริงเสมอ)',pairs:[['If you cut an onion,','your eyes water.'],['If you press the brake,','the car slows down.'],["If you don't sleep,",'you feel tired.'],['If it rains,','the ground gets wet.']],exp:'Zero: เหตุ V1 → ผล V1 เสมอ'},
+{id:'D012',type:'fill',lv:3,sk:'T0',wide:1,text:'Add salt to ice. It melts faster.',stem:'If you',ans:['add salt to ice, it melts faster'],exp:'รวม 2 ประโยค → Zero: If you add…, it melts…'},
+/* ---------- TYPE 1 ---------- */
+{id:'D101',type:'fill',lv:1,sk:'T1',text:'If you ____ (hurry), you will catch the last train.',ans:['hurry'],exp:'Type 1: If + V1, will + V1'},
+{id:'D102',type:'fill',lv:1,sk:'T1',text:'If Mom sees this mess, she ____ (be) angry.',ans:['will be'],exp:'Type 1: ผล = will + V1 → will be'},
+{id:'D103',type:'drag',lv:1,sk:'T1',text:'If we ___ the bus, we ___ late for school.',bank:['miss','will be','will miss','would be','missed'],ans:['miss','will be'],exp:'Type 1: miss / will be'},
+{id:'D104',type:'drag',lv:2,sk:'T1',text:'I ___ you a postcard if I ___ to Japan.',bank:['will send','go','will go','sent','would send'],ans:['will send','go'],exp:'สลับเอาผลขึ้นก่อน (ไม่มี comma) · if-clause ยังใช้ V1'},
+{id:'D105',type:'order',lv:1,sk:'T1',scene:'🎤 ถ้าเธอร้องเพลงในงาน ทุกคนจะปรบมือให้',chunks:['If you','sing','at the festival,','everyone','will clap','for you.'],extra:['will sing','would clap'],exp:'Type 1: sing (V1) / will clap'},
+{id:'D106',type:'order',lv:3,sk:'T1',scene:'📵 ถ้าเธอไม่ปิดโทรศัพท์ ครูจะยึดไป (ใช้ Unless)',chunks:['Unless','you','turn off','your phone,','the teacher','will take it.'],extra:["don't turn off",'takes it.'],exp:'Unless = If … not → ห้ามมี not ซ้ำ'},
+{id:'D107',type:'errfix',lv:2,sk:'T1',text:'If she [A|will finish] her homework early, she [B|will watch] [C|a movie] [D|tonight].',ans:'A',fix:['finishes'],exp:'if-clause ใช้ V1 → If she finishes'},
+{id:'D108',type:'mfill',lv:1,sk:'T1',lines:[{w:'A',t:'I lost my wallet! 😱'},{w:'B',t:"Don't worry. If we ____ (look) together, we ____ (find) it."}],ans:[['look'],['will find']],exp:'เป็นไปได้จริง → look / will find'},
+{id:'D109',type:'mfill',lv:3,sk:'T1',lines:[{w:'N',t:'Pim has a big exam on Friday. 📚'},{w:'N',t:'Her teacher says, "If you ____ (study) a little every day, you ____ (feel) confident on Friday. Unless you ____ (start) now, you will panic!"'}],ans:[['study'],['will feel'],['start']],exp:'Type 1 + Unless: study / will feel / start'},
+{id:'D110',type:'swipe',lv:2,sk:'T1',text:'If the library is open on Saturday, I will borrow some comics.',st:[['I will surely borrow comics on Saturday.',false],["I don't know yet if the library will be open.",true],['This is a real possibility in the future.',true]],exp:'Type 1 = เป็นไปได้ แต่ยังไม่แน่นอน'},
+{id:'D111',type:'match',lv:2,sk:'T1',prompt:'จับคู่ If-clause กับผลที่เป็นไปได้',pairs:[['If you eat too much candy,','you will get a toothache.'],['If the shop is open,','I will buy some bread.'],['If you text me the address,','I will come and pick you up.'],['If the bus is late,','we will take a taxi.']],exp:'Type 1: If + V1, will + V1'},
+{id:'D112',type:'fill',lv:3,sk:'T1',wide:1,text:'Study hard, or you will fail.',stem:'If you',ans:["don't study hard, you will fail"],exp:'… or … = ถ้าไม่ … → If you don\'t study hard, you will fail.'},
+/* ---------- TYPE 2 ---------- */
+{id:'D201',type:'fill',lv:1,sk:'T2',text:'If I ____ (own) a horse, I would ride it to school.',ans:['owned'],exp:'Type 2: If + V2 → owned'},
+{id:'D202',type:'fill',lv:1,sk:'T2',text:'If she lived closer, we ____ (see) each other more often.',ans:['would see'],exp:'Type 2: ผล = would + V1'},
+{id:'D203',type:'drag',lv:2,sk:'T2',text:'If my brother ___ here, he ___ fix my bike.',bank:['were','could','is','can','had been'],ans:['were','could'],exp:'สมมติ (เขาไม่อยู่) → were / could + V1'},
+{id:'D204',type:'drag',lv:2,sk:'T2',text:'We ___ go to the beach if we ___ a car.',bank:['would','had','will','have','had had'],ans:['would','had'],exp:'ความจริง: ไม่มีรถ → would go / had'},
+{id:'D205',type:'order',lv:2,sk:'T2',scene:'🐱 ถ้าฉันพูดภาษาแมวได้ ฉันจะคุยกับแมวทุกวัน (สมมติ)',chunks:['If I','could speak','cat language,','I','would talk','to my cat','every day.'],extra:['can speak','will talk'],exp:'Type 2: could + V1 / would + V1'},
+{id:'D206',type:'order',lv:3,sk:'T2',scene:'🛌 ถ้าวันนี้ไม่ต้องไปโรงเรียน ฉันจะนอนทั้งวัน',chunks:['If I',"didn't have",'school today,','I','would sleep','all day.'],extra:["don't have",'will sleep'],exp:'Type 2 ปฏิเสธ: didn\'t have / would sleep'},
+{id:'D207',type:'errfix',lv:2,sk:'T2',text:'If he [A|has] more free time, he [B|would learn] [C|to play] [D|the guitar].',ans:'A',fix:['had'],exp:'มี would → if-clause ต้องเป็น V2 → had'},
+{id:'D208',type:'mfill',lv:1,sk:'T2',lines:[{w:'A',t:'Can you lend me 500 baht? 💸'},{w:'B',t:'Sorry! If I ____ (have) any money, I ____ (lend) it to you.'}],ans:[['had'],['would lend']],exp:'ความจริง: ไม่มีเงิน → had / would lend'},
+{id:'D209',type:'mfill',lv:3,sk:'T2',lines:[{w:'N',t:'Beam is very shy. She never speaks in class. 🙊'},{w:'N',t:'She thinks, "If I ____ (be) braver, I ____ (answer) the teacher\'s questions. If I ____ (not / be) so shy, I would make more friends."'}],ans:[['were'],['would answer'],["weren't"]],exp:'Type 2 ใช้ were ทุกประธาน: were / would answer / weren\'t'},
+{id:'D210',type:'swipe',lv:2,sk:'T2',text:'If I knew his phone number, I would call him.',st:[['I know his phone number.',false],["I'm not calling him now.",true],['This is about an imaginary present situation.',true]],exp:'Type 2 = ตรงข้ามความจริงปัจจุบัน'},
+{id:'D211',type:'match',lv:2,sk:'T2',prompt:'จับคู่ให้เป็นประโยคสมมติ (Type 2)',pairs:[['If I were a millionaire,','I would buy an island.'],['If you lived on the moon,','you would weigh much less.'],['If cats could talk,','they would ask for more food.'],['If we had no phones,','we would talk more.']],exp:'Type 2: If + V2/were/could, would + V1'},
+{id:'D212',type:'fill',lv:3,sk:'T2',wide:1,text:"My sister can't swim, so she doesn't join the swimming team.",stem:'If my sister',ans:['could swim, she would join the swimming team'],exp:'จริง (ลบ) → สมมติ (บวก): could swim / would join'},
+/* ---------- TYPE 3 ---------- */
+{id:'D301',type:'fill',lv:1,sk:'T3',text:'If you ____ (send) me the link, I would have joined the meeting.',ans:['had sent'],exp:'Type 3: If + had + V3 → had sent'},
+{id:'D302',type:'fill',lv:2,sk:'T3',text:'If they had booked a table, they ____ (not / wait) so long.',ans:["wouldn't have waited"],exp:'Type 3 ปฏิเสธ: would not have + V3'},
+{id:'D303',type:'drag',lv:2,sk:'T3',text:'If he ___ the map, he ___ got lost.',bank:['had checked','would not have','checked','will not','would not'],ans:['had checked','would not have'],exp:'had checked / would not have got'},
+{id:'D304',type:'drag',lv:2,sk:'T3',text:'She ___ the prize if she ___ the race.',bank:['would have won','had finished','would win','finished','has finished'],ans:['would have won','had finished'],exp:'ผลขึ้นก่อน: would have won · if-clause: had finished'},
+{id:'D305',type:'order',lv:2,sk:'T3',scene:'⚽ ถ้าเมื่อวานเขาไม่ล้ม ทีมของเขาคงชนะไปแล้ว',chunks:['If he',"hadn't fallen",'yesterday,','his team','would have won','the match.'],extra:["didn't fall",'would win'],exp:'Type 3: hadn\'t fallen / would have won'},
+{id:'D306',type:'order',lv:3,sk:'T3',scene:'📸 ถ้าฉันเอากล้องมาด้วย ฉันคงได้ถ่ายรูปสวย ๆ ไปแล้ว',chunks:['If I','had brought','my camera,','I','would have taken','beautiful photos.'],extra:['brought','will take'],exp:'had brought / would have taken (take → taken)'},
+{id:'D307',type:'errfix',lv:2,sk:'T3',text:'If we [A|had left] home earlier, we [B|would catch] [C|the] [D|plane].',ans:'B',fix:['would have caught'],exp:'if-clause เป็น had V3 → ผลต้องเป็น would have + V3 (caught)'},
+{id:'D308',type:'mfill',lv:2,sk:'T3',lines:[{w:'A',t:'You missed the best concert ever! 🎸'},{w:'B',t:'I know! If I ____ (know) it was so good, I ____ (buy) a ticket.'}],ans:[['had known'],['would have bought']],exp:'เสียดายอดีต → had known / would have bought'},
+{id:'D309',type:'mfill',lv:3,sk:'T3',lines:[{w:'N',t:'Last week, Tan forgot to charge his laptop. It died during his online exam. 💻🔋'},{w:'N',t:'"If I ____ (charge) it the night before, it ____ (not / die). And if it hadn\'t died, I ____ (finish) the exam."'}],ans:[['had charged'],["wouldn't have died"],['would have finished']],exp:'Type 3 ต่อกัน 2 ประโยค'},
+{id:'D310',type:'swipe',lv:2,sk:'T3',text:"If you had set an alarm, you wouldn't have overslept.",st:[['You set an alarm.',false],['You overslept.',true],['We can still change this past event.',false]],exp:'Type 3 = ตรงข้ามอดีต (ไม่ได้ตั้งนาฬิกา → ตื่นสาย)'},
+{id:'D311',type:'match',lv:2,sk:'T3',prompt:'จับคู่ให้เป็นประโยคเสียดายอดีต (Type 3)',pairs:[['If I had saved my file,',"I wouldn't have lost my work."],['If she had taken an umbrella,',"she wouldn't have got wet."],['If we had practised more,','we would have won the contest.'],['If he had eaten breakfast,',"he wouldn't have felt dizzy."]],exp:'Type 3: If + had V3, would have V3'},
+{id:'D312',type:'fill',lv:3,sk:'T3',wide:1,text:"I didn't see the sign, so I took the wrong road.",stem:'If I',ans:["had seen the sign, I wouldn't have taken the wrong road"],exp:'อดีต (ลบ) → Type 3 (บวก): had seen / wouldn\'t have taken'}
+];
+BANK.push(...DRILL);
+const DRILL_T = {
+  p14:{key:'p14',no:14,icon:'🧪',short:'0',kind:'0',title:'ฝึก Zero',sub:'ความจริงเสมอ',formula:'If + V1, V1',ids:[]},
+  p15:{key:'p15',no:15,icon:'🌦️',short:'1',kind:'1',title:'ฝึก Type 1',sub:'เป็นไปได้ในอนาคต',formula:'If + V1, will + V1',ids:[]},
+  p16:{key:'p16',no:16,icon:'💭',short:'2',kind:'2',title:'ฝึก Type 2',sub:'สมมติปัจจุบัน',formula:'If + V2 / were, would + V1',ids:[]},
+  p17:{key:'p17',no:17,icon:'⏪',short:'3',kind:'3',title:'ฝึก Type 3',sub:'สมมติอดีต · เสียดาย',formula:'If + had V3, would have V3',ids:[]}
+};
+Object.values(DRILL_T).forEach(t=>{ t.ids=DRILL.filter(q=>q.id[1]===t.kind).map(q=>q.id); t.label=t.title; t.drill=true; TESTS[t.key]=t; });
+
+if (typeof module !== 'undefined') module.exports = {BANK, SKILLS, TESTS, PRACTICE, PTESTS, ARENA, ARENA_T, BLITZ, KINDS, DRILL, DRILL_T};
 
 </script>
 <script>
@@ -1239,7 +1342,7 @@ const APP_VER = 'IFC-1.0';
 const CLASSES = ['6/1','6/2','6/3'];
 const STUDENT_POLL_MS = 3000;   // นักเรียนเช็กข้อความครูทุก 3 วิ
 const ADMIN_POLL_MS = 2000;     // แดชบอร์ดครูรีเฟรชทุก 2 วิ
-const DEFAULT_SETTINGS = {pracOpen:'on',arenaOpen:'on',deviceLock:'on',faceScan:'on',antiCheat:'on',showReview:'off',preOpen:'on',postOpen:'on',effects:'high',
+const DEFAULT_SETTINGS = {pracOpen:'on',arenaOpen:'on',drillOpen:'on',deviceLock:'on',faceScan:'on',antiCheat:'on',showReview:'off',preOpen:'on',postOpen:'on',effects:'high',
   prePass:'21',postPass:'24',repairSize:'5',repairNeed:'4',preTime:'0',postTime:'0',heroImg:'',preImg:'',postImg:'',bgImg:'',announce:''};
 const DEMO_ROSTER = (()=>{const f=['กานต์','ชนิดา','ธนพล','ปุณณวิช','พิมพ์ชนก','ภูมิ','ศิริน','อชิตะ'],l=['ใจดี','รุ่งเรือง','ศรีสุข','วงศ์ทอง'];
   const r=[];CLASSES.forEach((c,ci)=>{for(let i=1;i<=6;i++)r.push({first:f[(i+ci*3)%8],last:l[(i+ci)%4],cls:c,no:i})});return r})();
@@ -1273,7 +1376,7 @@ function confirmBox(title,text,okLabel='ตกลง',okCls='b-gold'){return new
 function show(id){['home','gate','exam','blitz','result','admin'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));document.body.classList.toggle('exam',id==='exam'||id==='gate'||id==='admin'||id==='blitz');window.scrollTo(0,0);S.screen=id}
 const BYID = Object.fromEntries(BANK.map(q=>[q.id,q]));
 const TYPE_TH = {mc:'เลือกคำตอบ',fill:'เติมคำ',drag:'ลากคำเติม',order:'เรียงประโยค',error:'หาจุดผิด',match:'จับคู่',errfix:'หาจุดผิด + แก้',sort:'จัดกลุ่ม',rewrite:'เขียนใหม่',detect:'นักสืบชนิดประโยค',mfill:'เติมหลายช่อง',chat:'แชทเติมคำ',story:'เรื่องสั้นเติมคำ',build:'ต่อบล็อกประโยค',ladder:'บันไดแปลงประโยค',swipe:'ปัดการ์ด จริง/ไม่จริง'};
-const ALLP = Object.assign({},PTESTS,ARENA_T);
+const ALLP = Object.assign({},PTESTS,ARENA_T,DRILL_T);
 const PKEYS = Object.keys(ALLP).sort((a,b)=>+a.slice(1)-+b.slice(1));   // p1–p13
 const ARENA_KEYS = Object.keys(ARENA_T);
 const isPrac = t => /^p\d+$/.test(t||'');
@@ -1281,6 +1384,9 @@ const pDen = k => TESTS[k].blitz ? TESTS[k].target : TESTS[k].ids.length;
 const KIND_SK = {'0':'T0','1':'T1','2':'T2','3':'T3','M':'MIX'};
 const KDESC = {'0':'ความจริง','1':'เป็นไปได้','2':'สมมติปัจจุบัน','3':'สมมติอดีต','M':'อดีต ↔ ปัจจุบัน'};
 const tiles = q => q.extra ? q.chunks.concat(q.extra) : q.chunks;
+const DRILL_KEYS = Object.keys(DRILL_T);
+const LN = k => { const t=ALLP[k]; return !t ? '' : t.drill ? t.title : 'ด่าน '+t.no; };
+const grpOf = t => t.drill ? 'drill' : t.arena ? 'arena' : 'sheet';
 const pBest = r => (r && r.score!=='' && r.score!=null && r.best!=='' && r.best!=null) ? +r.best : null;   // null = ยังไม่เคยทำจบ
 function testsFor(t){ return t==='all'?['pre','post'].concat(PKEYS):t==='prac'?PKEYS.slice():[t]; }
 const typeOf = q => q.type==='fill'&&q.stem ? 'rewrite' : q.type==='order'&&q.extra ? 'build' : q.type==='mfill' ? (q.lines.some(l=>l.w==='N')?'story':'chat') : q.type;
@@ -1467,7 +1573,7 @@ function renderHome(){
     }
     st.innerHTML=html; ac.innerHTML=btns;
   });
-  renderPractice(); renderArena(); syncMute();
+  renderDrill(); renderPractice(); renderArena(); syncMute();
   $$('[data-go]').forEach(b=>b.onclick=()=>beginTest(b.dataset.go,'full'));
   $$('[data-rep]').forEach(b=>b.onclick=()=>beginTest(b.dataset.rep,'repair'));
   renderChatFab();
@@ -1486,11 +1592,22 @@ function renderPractice(){
       <button class="btn ${best==null?'b-mint':'b-ghost'}" data-prac="${t.key}" ${me&&open?'':'disabled'}>${best==null?'▶ เริ่มฝึก':'🔁 ฝึกอีกครั้ง'}</button></div>`}).join('');
   $$('[data-prac]').forEach(b=>b.onclick=()=>beginTest(b.dataset.prac,'practice'));
 }
+function renderDrill(){
+  if(!$('#drill'))return; const me=S.me, open=S.settings.pracOpen!=='off'&&S.settings.drillOpen!=='off';
+  $('#veil-drill').classList.toggle('hidden',open);
+  $('#dgrid').innerHTML=DRILL_KEYS.map(k=>{ const t=ALLP[k], rec=me?S.records[k]:null, b=pBest(rec), n=t.ids.length, st=starsOf(b,n);
+    const info=!me?'เข้าสู่ระบบเพื่อเริ่มฝึก':b==null?(rec&&rec.status==='doing'?'✍️ ทำค้างอยู่':'ยังไม่ได้ฝึก'):`สูงสุด <b>${b}/${n}</b> · ฝึกแล้ว ${rec.attempt||1} ครั้ง`;
+    return `<div class="dcard k${t.kind} ${st>=2?'done':''}"><div class="dtop"><span class="dnum" aria-hidden="true">${t.short}</span><span class="dico" aria-hidden="true">${t.icon}</span><div class="dt">${t.title}</div><div class="ds">${t.sub}</div></div>
+      <div class="dform">${esc(t.formula)}</div><div class="dbody"><div class="pstars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">★</i>`).join('')}</div>
+      <div class="dbar"><i style="width:${b==null?0:Math.round(Math.min(1,b/n)*100)}%"></i></div><div class="pinfo">${info}</div>
+      <button class="btn ${b==null?'b-mint':'b-ghost'}" data-drill="${k}" ${me&&open?'':'disabled'}>${b==null?'▶ เริ่มฝึก':'🔁 ฝึกอีกครั้ง'}</button></div></div>`; }).join('');
+  $$('#dgrid [data-drill]').forEach(b=>b.onclick=()=>{ SFX.tap(); beginTest(b.dataset.drill,'practice'); });
+}
 /* ================= FACE GATE ================= */
 let camStream=null, scanTimer=null;
 async function beginTest(test,mode){
   if(!S.me){toast('เข้าสู่ระบบก่อน','warn');return}
-  if(isPrac(test)){ if(S.settings.pracOpen==='off'||(ALLP[test].arena&&S.settings.arenaOpen==='off')){toast('ครูยังไม่เปิดแบบฝึกหัด','warn');return} mode='practice'; }
+  if(isPrac(test)){ if(S.settings.pracOpen==='off'||(ALLP[test].arena&&S.settings.arenaOpen==='off')||(ALLP[test].drill&&S.settings.drillOpen==='off')){toast('ครูยังไม่เปิดแบบฝึกหัด','warn');return} mode='practice'; }
   else if(S.settings[test+'Open']==='off'){toast('ครูยังไม่เปิดให้สอบ','warn');return}
   const ex=LS.get('ifc_exam',null);
   if(ex && ex.sid===S.me.sid && ex.test===test && ex.mode===mode){
@@ -1580,7 +1697,7 @@ function startExam(test,mode){
   const ex = {sid:S.me.sid,test,mode,attempt,seed,ids,qs:ids.map(id=>buildQuestionState(BYID[id],r)),ans:{},idx:0,startedAt:Date.now(),viol:0,
     round: mode==='repair' ? (+rec.done||0)+1 : 0, need: +rec.need||0, checked:{}};
   S.exam=ex; LS.set('ifc_exam',ex);
-  if(mode==='practice'){ sendEvent('start',`🏋️ เริ่มฝึก ด่าน ${test.slice(1)} · ${ALLP[test].title} (ครั้งที่ ${attempt})`,{status:'doing',attempt,total:ids.length,q:1,answered:0,correct:0,startedAt:new Date().toISOString()}); openExam(); return; }
+  if(mode==='practice'){ sendEvent('start',`🏋️ เริ่มฝึก ${ALLP[test].drill?ALLP[test].title:LN(test)+' · '+ALLP[test].title} (ครั้งที่ ${attempt})`,{status:'doing',attempt,total:ids.length,q:1,answered:0,correct:0,startedAt:new Date().toISOString()}); openExam(); return; }
   sendEvent(mode==='full'?'start':'repair_start', mode==='full'?`▶️ เริ่มทำ ${test.toUpperCase()} (ครั้งที่ ${attempt})${S.faceHow==='code'?' · ใช้รหัส':''}`:`🛠 เริ่มสอบซ่อมรอบ ${ex.round}/${ex.need}`,
     {status:mode==='full'?'doing':'repair',attempt,total:ids.length,q:1,answered:0,correct:0,startedAt:new Date().toISOString(),face:S.faceSnap||undefined}, mode==='full');
   openExam();
@@ -1589,7 +1706,7 @@ function resumeExam(ex){ S.exam=ex; sendEvent('resume','↩️ กลับเ�
 let timerInt=null;
 function openExam(){
   const ex=S.exam; show('exam');
-  $('#xTest').textContent=ex.mode==='practice'?`${ALLP[ex.test].arena?ALLP[ex.test].icon:'🏋️'} ด่าน ${ex.test.slice(1)} · ${ALLP[ex.test].title}`:(ex.test==='pre'?'PRE-TEST':'POST-TEST')+(ex.mode==='repair'?` · สอบซ่อม ${ex.round}/${ex.need}`:'');
+  $('#xTest').textContent=ex.mode==='practice'?`${ALLP[ex.test].arena||ALLP[ex.test].drill?ALLP[ex.test].icon:'🏋️'} ${ALLP[ex.test].drill?ALLP[ex.test].title:LN(ex.test)+' · '+ALLP[ex.test].title}`:(ex.test==='pre'?'PRE-TEST':'POST-TEST')+(ex.mode==='repair'?` · สอบซ่อม ${ex.round}/${ex.need}`:'');
   if(!ex.checked) ex.checked={}; $('#xViol').classList.toggle('hidden',ex.mode==='practice');
   $('#xWho').textContent=`${S.me.first} ${S.me.last} · ม.${S.me.cls} เลขที่ ${S.me.no}`;
   $('#xViol').textContent='⚠️ '+ex.viol;
@@ -1821,7 +1938,7 @@ function checkCurrent(){ const ex=S.exam; if(!ex||ex.mode!=='practice')return; c
   S.matchActive=null; S.sortActive=null; renderQ(true);
   if(!ok){ const c=$('#qcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
   const done=Object.keys(ex.checked).length, right=Object.values(ex.checked).filter(Boolean).length;
-  sendEvent('answer',`${ok?'✅':'❌'} ด่าน ${ex.test.slice(1)} ข้อ ${ex.idx+1} (${TYPE_TH[typeOf(q)]})`,{q:ex.idx+1,answered:done,correct:right,total:ex.ids.length,status:'doing'});
+  sendEvent('answer',`${ok?'✅':'❌'} ${LN(ex.test)} ข้อ ${ex.idx+1} (${TYPE_TH[typeOf(q)]})`,{q:ex.idx+1,answered:done,correct:right,total:ex.ids.length,status:'doing'});
   const fb=$('#qfb'); if(fb&&fb.scrollIntoView) try{fb.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){} }
 $('#bCheck').onclick=checkCurrent;
 $('#bNext').onclick=goNext;
@@ -1841,7 +1958,7 @@ async function finishExam(auto){
   const res={test:ex.test,mode:ex.mode,score,total,per,wrong,dur,viol:ex.viol,attempt:ex.attempt,round:ex.round,need:ex.need,ans:ex.ans,ids:ex.ids,qs:ex.qs,when:nowTH(),auto};
   let r;
   if(ex.mode==='practice'){
-    r=await sendEvent('submit',`🏋️ จบด่าน ${ex.test.slice(1)} (${ALLP[ex.test].title}) ได้ ${score}/${total}`,{score,total,correct:score,answered:total,dur,finishedAt:new Date().toISOString(),status:'done'},true);
+    r=await sendEvent('submit',`🏋️ จบ ${LN(ex.test)}${ALLP[ex.test].drill?'':' ('+ALLP[ex.test].title+')'} ได้ ${score}/${total}`,{score,total,correct:score,answered:total,dur,finishedAt:new Date().toISOString(),status:'done'},true);
   }else if(ex.mode==='full'){
     LS.set('ifc_wrong_'+S.me.sid+'_'+ex.test,wrong);
     r=await sendEvent('submit',`🏁 ส่ง ${ex.test.toUpperCase()} ได้ ${score}/${total}${auto?' (หมดเวลา)':''}`,{score,total,correct:score,answered:liveTally().answered,dur,finishedAt:new Date().toISOString(),status:'submitted'},true);
@@ -1936,7 +2053,7 @@ function renderResult(res){
   const CIRC=2*Math.PI*84, nStars=pct>=80?3:pct>=60?2:pct>=40?1:0, lite=S.settings.effects==='lite';
   $('#resBody').innerHTML=`<div class="cert">${corners()}
     <div class="crest">${passedNow?TROPHY:MEDAL_S}</div>
-    <div class="kicker">${isP?`${pt.arena?'IF ARENA':'PRACTICE'} · ด่าน ${pt.no} ${pt.title} · ครั้งที่ ${res.attempt}`:`${res.test==='pre'?'PRE-TEST':'POST-TEST'} ${isFull?'· ครั้งที่ '+res.attempt:'· สอบซ่อมรอบ '+res.round+'/'+res.need}`}</div>
+    <div class="kicker">${isP?`${pt.arena?'IF ARENA':pt.drill?'TYPE TRAINING':'PRACTICE'} · ${pt.drill?pt.title:'ด่าน '+pt.no+' '+pt.title} · ครั้งที่ ${res.attempt}`:`${res.test==='pre'?'PRE-TEST':'POST-TEST'} ${isFull?'· ครั้งที่ '+res.attempt:'· สอบซ่อมรอบ '+res.round+'/'+res.need}`}</div>
     <div class="me-name" style="margin-top:10px;font-size:28px">${esc(S.me.first)} ${esc(S.me.last)}</div><div class="muted">ม.${S.me.cls} · เลขที่ ${S.me.no} · ${res.when}</div>
     <div class="scorewrap"><div class="laurel">${laurelSVG(118)}</div>
       <div class="ring scorering" data-score="${res.score}"><svg viewBox="0 0 200 200"><defs><linearGradient id="rgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#F2B63D"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="84"/><circle class="fg" cx="100" cy="100" r="84" stroke="${passedNow?'url(#rgGold)':'#FF5C8A'}" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="${CIRC.toFixed(1)}"/></svg>
@@ -1945,7 +2062,7 @@ function renderResult(res){
     <div class="verdict ${passedNow?'pass':'fail'}">${isP?pracPraise(res):isFull?(passedNow?'ผ่าน PASS':'ยังไม่ผ่าน'):(res.cleared?'ซ่อมผ่าน ✓':'ซ่อมไม่ผ่าน')}</div>
     <div class="muted" style="margin-top:6px">${isB?`ตอบ ${res.answered} ประโยค · แม่นยำ ${res.answered?Math.round(res.score/res.answered*100):0}% · คอมโบสูงสุด ${res.maxC} · สถิติสูงสุด ${rec.best!=null&&rec.best!==''?rec.best:res.score} คะแนน`:isP?`เวลา ${fmtClock(res.dur)}${rec.best!=null?` · คะแนนสูงสุดด่านนี้ ${rec.best}/${res.total}`:''}`:`${isFull?`เกณฑ์ผ่าน ${pass} · `:`ต้องถูก ${res.needCorrect} ข้อ · `}เวลา ${fmtClock(res.dur)} · ออกนอกจอ ${res.viol} ครั้ง${isFull&&rec.best!=null?` · คะแนนสูงสุด ${rec.best}`:''}`}</div>
     ${isFull||isP?`<div class="skills">${skills.replace(/style="width:/g,'data-w="').replace(/%"><\/i>/g,'%"></i>')}</div>`:''}
-    <div class="ractions"><button class="btn b-gold" id="rSave">📸 บันทึกรูปผลสอบ</button><button class="btn b-violet" id="rAgain">🔁 ${isP?'ทำด่านนี้อีกครั้ง':isFull?'ทำใหม่ทั้งชุด':(res.cleared?'กลับหน้าหลัก':'ซ่อมรอบนี้อีกครั้ง')}</button>${isP&&ALLP['p'+(pt.no+1)]?`<button class="btn b-mint" id="rNext">▶ ด่าน ${pt.no+1}</button>`:''}<button class="btn b-ghost" id="rHome">🏠 หน้าหลัก</button></div>
+    <div class="ractions"><button class="btn b-gold" id="rSave">📸 บันทึกรูปผลสอบ</button><button class="btn b-violet" id="rAgain">🔁 ${isP?'ทำด่านนี้อีกครั้ง':isFull?'ทำใหม่ทั้งชุด':(res.cleared?'กลับหน้าหลัก':'ซ่อมรอบนี้อีกครั้ง')}</button>${isP&&ALLP['p'+(pt.no+1)]&&(grpOf(ALLP['p'+(pt.no+1)])===grpOf(pt)||grpOf(pt)==='sheet')?`<button class="btn b-mint" id="rNext">▶ ${ALLP['p'+(pt.no+1)].drill?ALLP['p'+(pt.no+1)].title:'ด่าน '+(pt.no+1)}</button>`:''}<button class="btn b-ghost" id="rHome">🏠 หน้าหลัก</button></div>
     ${repair}
   </div>${review}`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -2098,7 +2215,7 @@ function studentRows(){
 function statusOf(x){ const r=x.row; if(!r) return '<span class="tag info">ยังไม่เข้า</span>';
   return {doing:'<span class="tag wait">กำลังทำ</span>',repair:'<span class="tag bad">ซ่อม</span>',passed:'<span class="tag ok">ผ่าน</span>',submitted:'<span class="tag info">ส่งแล้ว</span>'}[r.status]||'<span class="tag info">'+esc(r.status||'-')+'</span>' }
 const HEAD_TEST='<tr><th>เลขที่</th><th>ชื่อ</th><th>ชั้น</th><th>สถานะ</th><th>ความคืบหน้า</th><th>คะแนน</th><th>สูงสุด</th><th>ผล/ซ่อม</th><th>⚠️</th><th>หน้า</th><th>ล่าสุด</th><th>จัดการ</th></tr>';
-const HEAD_PRAC='<tr><th>เลขที่</th><th>ชื่อ</th><th>ชั้น</th>'+PKEYS.map(k=>ALLP[k]).map(t=>`<th title="ด่าน ${t.no} ${t.title}"${t.arena?' class="arh"':''}>${t.icon}<br>${t.no}</th>`).join('')+'<th>รวม</th><th>ล่าสุด</th><th>จัดการ</th></tr>';
+const HEAD_PRAC='<tr><th>เลขที่</th><th>ชื่อ</th><th>ชั้น</th>'+PKEYS.map(k=>ALLP[k]).map(t=>`<th title="${t.drill?t.title:'ด่าน '+t.no+' '+t.title}"${t.arena?' class="arh"':t.drill?' class="drh"':''}>${t.icon}<br>${t.drill?'T'+t.short:t.no}</th>`).join('')+'<th>รวม</th><th>ล่าสุด</th><th>จัดการ</th></tr>';
 function renderLivePrac(){
   if(A.headMode!=='prac'){ $('#aHead').innerHTML=HEAD_PRAC; A.headMode='prac'; A.rowsHtml=''; }
   const list=studentRows(), now=Date.now(); const maxAll=PKEYS.reduce((a,k)=>a+pDen(k),0);
@@ -2113,7 +2230,7 @@ function renderLivePrac(){
       const b=pBest(r); if(b!=null) tot+=b; const pct=b==null?0:b/n;
       const col=b==null?'#94A3B8':pct>=.7?'#15803D':pct>=.5?'#B45309':'#BE123C';
       return `<td><b style="color:${col}">${b==null?'—':b+'/'+n}</b>${r.status==='doing'?`<br><small class="tag wait" title="กำลังทำ">✍️${+r.answered||0}/${n}</small>`:`<br><small class="muted">×${r.attempt||1}</small>`}</td>`}).join('');
-    const where = live ? (x.hb.screen==='blitz'?'⚡ กำลังเล่น Blitz':x.hb.screen==='exam'?(isPrac(x.hb.test)?`ด่าน ${x.hb.test.slice(1)} ข้อ ${x.hb.q}`:`${String(x.hb.test).toUpperCase()} ข้อ ${x.hb.q}`):x.hb.screen==='result'?'หน้าผล':'หน้าหลัก') : '';
+    const where = live ? (x.hb.screen==='blitz'?'⚡ กำลังเล่น Blitz':x.hb.screen==='exam'?(isPrac(x.hb.test)?`${LN(x.hb.test)} ข้อ ${x.hb.q}`:`${String(x.hb.test).toUpperCase()} ข้อ ${x.hb.q}`):x.hb.screen==='result'?'หน้าผล':'หน้าหลัก') : '';
     return `<tr><td>${st.no}</td><td><span class="on-dot ${live?'live':''}"></span><b>${esc(st.first)} ${esc(st.last)}</b>${live?`<br><small class="muted">${where}</small>`:''}</td><td>${esc(st.cls)}</td>${cells}
       <td><b>${tot}</b><small class="muted">/${maxAll}</small></td><td><small>${esc(last?last.last||'':'')}</small></td>
       <td style="white-space:nowrap"><button class="btn b-ghost b-sm" data-chat="${st.sid}" title="แชท">💬</button> <button class="btn b-ghost b-sm" data-rst="${st.sid}" title="ล้างผลแบบฝึกหัดทุกด่าน">♻️</button></td></tr>`}).join('');
@@ -2166,7 +2283,7 @@ async function loadFaces(rows){
   finally{ A.faceBusy=false }
 }
 $('#aCsv').onclick=()=>{const list=studentRows();
-  if(A.test==='prac'){ const head=['ชั้น','เลขที่','ชื่อ'].concat(PKEYS.map(k=>ALLP[k]).map(t=>`ด่าน ${t.no} ${t.title} (${t.blitz?'คะแนน Blitz':'สูงสุด/'+t.ids.length})`)).concat(['ครั้งที่ฝึกรวม','รวม']);
+  if(A.test==='prac'){ const head=['ชั้น','เลขที่','ชื่อ'].concat(PKEYS.map(k=>ALLP[k]).map(t=>`${t.drill?t.title:'ด่าน '+t.no+' '+t.title} (${t.blitz?'คะแนน Blitz':'สูงสุด/'+t.ids.length})`)).concat(['ครั้งที่ฝึกรวม','รวม']);
     const lines=[head].concat(list.map(x=>{let tot=0,att=0;const c=PKEYS.map(k=>{const r=x.prow[k];if(pBest(r)==null)return '';tot+=+r.best;att+=+r.attempt||0;return r.best});return [x.st.cls,x.st.no,x.st.first+' '+x.st.last].concat(c).concat([att,tot])}));
     const csv='\ufeff'+lines.map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`IF-practice-${A.cls||'all'}.csv`;a.click();return; }
@@ -2208,7 +2325,7 @@ $('#cSend').onclick=adminSendMsg; $('#cInput').onkeydown=e=>{if(e.key==='Enter')
 /* --- admin settings --- */
 const TOGGLES=[['preOpen','เปิดให้ทำ PRE-TEST','ปิด = นักเรียนกดเริ่มไม่ได้'],['postOpen','เปิดให้ทำ POST-TEST','ปิด = นักเรียนกดเริ่มไม่ได้'],
   ['deviceLock','ล็อก 1 ชื่อ = 1 เครื่อง','กันเพื่อนสวมรอยเข้าทำแทน (ปลดได้ที่ปุ่ม 🔓)'],['faceScan','สแกนใบหน้าก่อนสอบ','สแกนไม่ได้ใช้รหัสแทน'],
-  ['antiCheat','ตรวจจับการออกนอกจอ','สลับแท็บ/แอป · คัดลอก · แปลภาษา'],['showReview','แสดงเฉลยหลังส่ง','ปิดไว้ถ้าไม่อยากให้เฉลยรั่วก่อน Post-test'],['pracOpen','เปิด PRACTICE ZONE (แบบฝึกหัด 6 ด่าน)','ไม่มีช้อยส์ · ตรวจทีละข้อ · ทำซ้ำได้'],['arenaOpen','เปิด IF ARENA (ด่าน 7–13)','ด่านเล่นบนเว็บ + Blitz 60 วินาที (ต้องเปิด Practice ด้วย)']];
+  ['antiCheat','ตรวจจับการออกนอกจอ','สลับแท็บ/แอป · คัดลอก · แปลภาษา'],['showReview','แสดงเฉลยหลังส่ง','ปิดไว้ถ้าไม่อยากให้เฉลยรั่วก่อน Post-test'],['pracOpen','เปิด PRACTICE ZONE (แบบฝึกหัด 6 ด่าน)','ไม่มีช้อยส์ · ตรวจทีละข้อ · ทำซ้ำได้'],['drillOpen','เปิด TYPE TRAINING (ฝึก Zero · 1 · 2 · 3)','ฝึกทีละแบบ แบบละ 12 ข้อ (ต้องเปิด Practice ด้วย)'],['arenaOpen','เปิด IF ARENA (ด่าน 7–13)','ด่านเล่นบนเว็บ + Blitz 60 วินาที (ต้องเปิด Practice ด้วย)']];
 function renderSettings(){
   const s=(A.data&&A.data.settings)||S.settings; if(!A.data) return; A.loadedSet=true;
   const tg=TOGGLES.map(([k,t,d])=>`<div class="sw"><div><div class="t">${t}</div><div class="d">${d}</div></div><button class="toggle ${s[k]==='on'?'on':''}" data-k="${k}" aria-label="${t}"><i></i></button></div>`).join('');
@@ -2307,7 +2424,7 @@ function levelClear(res){
   if(!FX_ON()){ return; }
   const msg=st===3?'สุดยอด! เก็บครบ 3 ดาว 🌟':st===2?'เก่งมาก! อีกนิดเดียวได้ 3 ดาว':st===1?'ผ่านด่านแล้ว ลองอีกครั้งเพื่อเก็บดาวเพิ่ม':'ไม่เป็นไร ดูเฉลยแล้วลองใหม่นะ 💪';
   const el=document.createElement('div'); el.className='lvclear'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','ผลด่าน');
-  el.innerHTML=`<div class="rays"></div><canvas></canvas><div class="lvc-box"><div class="lvc-k">${pt.icon} ด่าน ${pt.no} · ${esc(pt.title)}</div>
+  el.innerHTML=`<div class="rays"></div><canvas></canvas><div class="lvc-box"><div class="lvc-k">${pt.icon} ${pt.drill?'TYPE TRAINING':'ด่าน '+pt.no} · ${esc(pt.title)}</div>
     <div class="lvc-t">${st>=2?'LEVEL CLEAR!':res.blitz?'TIME UP!':'LEVEL COMPLETE'}</div><div class="lvc-stars">${[0,1,2].map(i=>`<i data-i="${i}">★</i>`).join('')}</div>
     <div class="lvc-sc">${res.blitz?`${res.score} คะแนน`:`${res.score} / ${res.total}`}</div><div class="lvc-msg">${msg}</div><div class="lvc-tap">แตะที่ไหนก็ได้เพื่อดูผลและเฉลย</div></div>`;
   document.body.appendChild(el); if(st>=1) SFX.clear(); else SFX.end();
