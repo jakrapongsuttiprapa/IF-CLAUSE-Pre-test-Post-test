@@ -695,16 +695,17 @@ body.lite #blitz .bz-card.in,body.lite .bz-count b{animation:none}
 .dr-head{display:flex;gap:16px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
 .dr-k{display:inline-block;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;background:#FFF1CC;color:#8A5A0E;border:1px solid #F3D58A}
 .drill h2{margin:8px 0 2px;font-family:var(--fd);font-weight:800;font-size:clamp(34px,5.5vw,54px);line-height:1;color:#2A1A6E;letter-spacing:.5px}
-.drill h2::after{content:'';display:block;width:120px;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#0E9F8E 0 25%,#E8484B 25% 50%,#6A4CF0 50% 75%,#2563EB 75%)}
+.drill h2::after{content:'';display:block;width:120px;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#0E9F8E 0 20%,#E8484B 20% 40%,#6A4CF0 40% 60%,#2563EB 60% 80%,#D93A78 80%)}
 .dr-head p{margin:8px 0 0;color:var(--muted);max-width:52ch}
 .dr-modes{display:flex;flex-wrap:wrap;gap:6px;max-width:470px;justify-content:flex-end}
 .dr-modes span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;border:1.5px solid #EADFC4;color:#5B5480}
-.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:1020px){.dgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.dgrid{grid-template-columns:1fr}.dr-modes{justify-content:flex-start}}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media (max-width:1100px){.dgrid{grid-template-columns:repeat(6,1fr)}.dcard{grid-column:span 2}.dcard:nth-child(n+4){grid-column:span 3}}
+@media (max-width:640px){.dgrid{grid-template-columns:1fr}.dcard:nth-child(n){grid-column:auto}}
+@media (max-width:520px){.dr-modes{justify-content:flex-start}}
 .dcard{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:2px solid var(--kc);box-shadow:0 16px 30px -22px var(--kc);transition:transform .2s}
 .dcard:hover{transform:translateY(-3px)}
-.dcard.k0{--kl:#E3F7F3}.dcard.k1{--kl:#FFE9E9}.dcard.k2{--kl:#EEE9FF}.dcard.k3{--kl:#E6EEFF}
+.dcard.k0{--kl:#E3F7F3}.dcard.k1{--kl:#FFE9E9}.dcard.k2{--kl:#EEE9FF}.dcard.k3{--kl:#E6EEFF}.dcard.kM{--kl:#FFE7F0}.dcard.kM .dform{white-space:pre-line;font-size:12.5px;line-height:1.5;text-align:left}
 .dtop{position:relative;padding:14px 16px 14px;color:#fff;background:var(--kc);background:linear-gradient(135deg,var(--kc),color-mix(in srgb,var(--kc) 70%,#000));overflow:hidden;min-height:96px}
 .dnum{position:absolute;right:8px;top:-22px;font-family:var(--fd);font-weight:800;font-size:124px;line-height:1;color:#ffffff2e}
 .dico{font-size:28px}
@@ -718,6 +719,7 @@ body.lite #blitz .bz-card.in,body.lite .bz-count b{animation:none}
 .drh{background:#0E9F8E!important;color:#fff!important}
 .dcard .btn.b-mint{background:var(--kc)!important;color:#fff!important;border-color:var(--kc)!important}
 html,body{overflow-x:clip}
+.dcard.done .dtop::after{bottom:auto;top:12px;right:10px}
 
 /* ===================== QUEST LAYER ===================== */
 .modal.teachpop{z-index:600}
@@ -738,9 +740,9 @@ html,body{overflow-x:clip}
 /* ---- worlds ---- */
 .world{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .5s}.world.on{opacity:1}
 .world.w0{background:linear-gradient(#DDF7FA,#F4FEFF 60%,#CFF1F4)}.world.w1{background:linear-gradient(#CFE6FA,#EAF5FF 50%,#FFF0D6)}.world.w2{background:linear-gradient(#D9CDFF,#F1ECFF 55%,#FFE6F3)}
-.world.w3{background:linear-gradient(#E3ECFF,#FFF9EC 60%,#FBE9C6)}.world.ink{background:linear-gradient(#F3FBF8,#FFFDF5)}.world.night{background:linear-gradient(#1F1458,#3B24A0 50%,#8E3AA8)}
+.world.w3{background:linear-gradient(#E3ECFF,#FFF9EC 60%,#FBE9C6)}.world.wM{background:linear-gradient(100deg,#FBE6B8,#FFF7E2 46%,#FFE9F1 54%,#FFD0E1)}.world.ink{background:linear-gradient(#F3FBF8,#FFFDF5)}.world.night{background:linear-gradient(#1F1458,#3B24A0 50%,#8E3AA8)}
 .wt{position:absolute;left:0;right:0;top:-300px;bottom:-300px;background-size:340px 300px}
-.w0 .wt{animation:wup 16s linear infinite}.w1 .wt{animation:wdn 1.6s linear infinite}.w2 .wt{animation:wup 40s linear infinite}.ink .wt{animation:wup 50s linear infinite}.night .wt{animation:wdn 60s linear infinite}
+.w0 .wt{animation:wup 16s linear infinite}.w1 .wt{animation:wdn 1.6s linear infinite}.w2 .wt{animation:wup 40s linear infinite}.wM .wt{animation:wdn 18s linear infinite}.ink .wt{animation:wup 50s linear infinite}.night .wt{animation:wdn 60s linear infinite}
 @keyframes wup{to{transform:translateY(-300px)}}@keyframes wdn{to{transform:translateY(300px)}}
 .wsun{position:absolute;right:-90px;top:20px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#FFE48A 0 36%,#FFE48A66 37% 48%,#FFE48A33 49% 66%,transparent 67%)}
 .wmoon{position:absolute;right:5%;top:110px;width:130px;height:130px;border-radius:50%;box-shadow:inset -30px -10px 0 0 #FFF3C4;transform:rotate(18deg);animation:wfl 7s ease-in-out infinite}
@@ -752,7 +754,7 @@ html,body{overflow-x:clip}
 .stage{position:relative;display:grid;grid-template-columns:104px 1fr 158px;align-items:center;gap:12px;height:148px;padding:8px 16px;margin-bottom:14px;border-radius:24px;overflow:hidden;color:#fff;isolation:isolate;border:3px solid #F2C14E;box-shadow:0 16px 30px -20px #1E1B4B}
 .st-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--s1),var(--s2) 60%,var(--s3))}
 .st-bg::after{content:'';position:absolute;right:-60px;top:50%;width:420px;height:420px;margin-top:-210px;border-radius:50%;background:repeating-conic-gradient(#ffffff1c 0 9deg,transparent 9deg 18deg)}
-.stage.w0{--s1:#0B5E63;--s2:#138A95;--s3:#5CC7DA}.stage.w1{--s1:#8E2436;--s2:#C94B4B;--s3:#F2A65A}.stage.w2{--s1:#2A1A6E;--s2:#5B40D2;--s3:#C08CF0}.stage.w3{--s1:#12307E;--s2:#2563EB;--s3:#8CB8F5}.stage.ink{--s1:#7A4B0C;--s2:#C98A12;--s3:#F5D27A}.stage.night{--s1:#1B1148;--s2:#7A2F86;--s3:#F0786A}
+.stage.w0{--s1:#0B5E63;--s2:#138A95;--s3:#5CC7DA}.stage.w1{--s1:#8E2436;--s2:#C94B4B;--s3:#F2A65A}.stage.w2{--s1:#2A1A6E;--s2:#5B40D2;--s3:#C08CF0}.stage.w3{--s1:#12307E;--s2:#2563EB;--s3:#8CB8F5}.stage.wM{--s1:#7A4B0C;--s2:#C2356C;--s3:#FF9CBF}.stage.ink{--s1:#7A4B0C;--s2:#C98A12;--s3:#F5D27A}.stage.night{--s1:#1B1148;--s2:#7A2F86;--s3:#F0786A}
 .st-me{text-align:center;min-width:0}.st-em{width:84px;height:84px;margin:auto}.st-em svg{width:100%;height:100%}.st-me b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-mid{min-width:0}.st-nm{font-family:var(--fd);font-weight:700;font-size:19px;line-height:1.2}
 .hpb{display:flex;gap:3px;margin:6px 0 8px;padding:3px;border-radius:8px;background:#0006}.hpb i{flex:1;height:12px;border-radius:3px;background:linear-gradient(#8CF5A8,#22C55E);transition:background .3s,opacity .3s}.hpb i.off{background:#ffffff26}
@@ -784,7 +786,7 @@ html,body{overflow-x:clip}
 .gcard{position:relative;aspect-ratio:5/7;border-radius:1.1em;padding:.5em;font-size:13px;color:#fff;overflow:hidden;text-align:center;background:var(--tb)}
 .gcard.t1{--tb:linear-gradient(140deg,#F0C49A,#B06A34 45%,#7A4220 60%,#E0A878)}.gcard.t2{--tb:linear-gradient(140deg,#fff,#AEB9CC 45%,#6C7890 60%,#E6ECF5)}.gcard.t3{--tb:linear-gradient(140deg,#FFF3C4,#F2B63D 40%,#A86A10 58%,#FFE08A)}
 .gc-in{height:100%;border-radius:.75em;display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,var(--c1),var(--c2));overflow:hidden}
-.w0{--c1:#17A79A;--c2:#0A5560}.w1{--c1:#F2695C;--c2:#96243A}.w2{--c1:#8B6CFF;--c2:#3A2699}.w3{--c1:#4C8DFF;--c2:#173A9C}.ink{--c1:#E0A52E;--c2:#8A560C}.night{--c1:#6C4BD8;--c2:#1B1148}
+.w0{--c1:#17A79A;--c2:#0A5560}.w1{--c1:#F2695C;--c2:#96243A}.w2{--c1:#8B6CFF;--c2:#3A2699}.w3{--c1:#4C8DFF;--c2:#173A9C}.wM{--c1:#E8558C;--c2:#7D1D4B}.ink{--c1:#E0A52E;--c2:#8A560C}.night{--c1:#6C4BD8;--c2:#1B1148}
 .gc-h{font-family:var(--fd);font-weight:700;font-size:1.02em;line-height:1.2;padding:.5em .4em .35em;min-height:3.1em;display:grid;place-items:center}
 .gc-art{position:relative;flex:1;width:100%;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(#ffffff24 0 10deg,transparent 10deg 20deg)}
 .gc-g{font-family:var(--fd);font-weight:800;line-height:.95;color:#FFF6D6;text-shadow:0 .05em 0 #0006;max-width:5.2em;padding:0 .1em}.gc-g.st{text-decoration:line-through;text-decoration-color:#FF3D6E;text-decoration-thickness:.12em}
@@ -974,7 +976,7 @@ body.lite .cine,body.lite #heat,body.lite .orbit{display:none}
     <section class="drill" id="drill" aria-labelledby="drTitle">
       <div class="dr-head">
         <div><span class="dr-k">ฝึกทีละแบบ · ก่อนไปแบบถัดไป · เฉพาะบนเว็บ</span><h2 id="drTitle">TYPE TRAINING</h2>
-        <p>แยกฝึก Zero · Type 1 · Type 2 · Type 3 แบบละ 12 ข้อ ไม่มีช้อยส์ ตรวจทีละข้อ ทำซ้ำได้ไม่จำกัด</p></div>
+        <p>แยกฝึก Zero · Type 1 · Type 2 · Type 3 · Mixed แบบละ 12 ข้อ ไม่มีช้อยส์ ตรวจทีละข้อ ทำซ้ำได้ไม่จำกัด</p></div>
         <div class="dr-modes" aria-label="รูปแบบแบบฝึก"><span>✍️ เติมกริยา</span><span>🧲 ลากคำ</span><span>🧱 ต่อบล็อก</span><span>🔍 หาจุดผิด</span><span>💬 แชท</span><span>📖 เรื่องสั้น</span><span>🃏 ปัดการ์ด</span><span>🔗 จับคู่</span><span>🔄 เขียนใหม่</span></div>
       </div>
       <div class="dgrid" id="dgrid"></div>
@@ -1500,14 +1502,28 @@ const DRILL = [
 {id:'D309',type:'mfill',lv:3,sk:'T3',lines:[{w:'N',t:'Last week, Tan forgot to charge his laptop. It died during his online exam. 💻🔋'},{w:'N',t:'"If I ____ (charge) it the night before, it ____ (not / die). And if it hadn\'t died, I ____ (finish) the exam."'}],ans:[['had charged'],["wouldn't have died"],['would have finished']],exp:'Type 3 ต่อกัน 2 ประโยค'},
 {id:'D310',type:'swipe',lv:2,sk:'T3',text:"If you had set an alarm, you wouldn't have overslept.",st:[['You set an alarm.',false],['You overslept.',true],['We can still change this past event.',false]],exp:'Type 3 = ตรงข้ามอดีต (ไม่ได้ตั้งนาฬิกา → ตื่นสาย)'},
 {id:'D311',type:'match',lv:2,sk:'T3',prompt:'จับคู่ให้เป็นประโยคเสียดายอดีต (Type 3)',pairs:[['If I had saved my file,',"I wouldn't have lost my work."],['If she had taken an umbrella,',"she wouldn't have got wet."],['If we had practised more,','we would have won the contest.'],['If he had eaten breakfast,',"he wouldn't have felt dizzy."]],exp:'Type 3: If + had V3, would have V3'},
-{id:'D312',type:'fill',lv:3,sk:'T3',wide:1,text:"I didn't see the sign, so I took the wrong road.",stem:'If I',ans:["had seen the sign, I wouldn't have taken the wrong road"],exp:'อดีต (ลบ) → Type 3 (บวก): had seen / wouldn\'t have taken'}
+{id:'D312',type:'fill',lv:3,sk:'T3',wide:1,text:"I didn't see the sign, so I took the wrong road.",stem:'If I',ans:["had seen the sign, I wouldn't have taken the wrong road"],exp:'อดีต (ลบ) → Type 3 (บวก): had seen / wouldn\'t have taken'},
+/* ---------- MIXED : A = อดีต → ผลปัจจุบัน · B = ปัจจุบัน → ผลในอดีต ---------- */
+{id:'DM01',type:'fill',lv:1,sk:'MIX',text:'If Nan ____ (bring) her glasses this morning, she would see the board now.',ans:['had brought'],exp:'แบบ A · เหตุอยู่ในอดีต (this morning) → had + V3 · ผลอยู่ตอนนี้ (now) → would + V1'},
+{id:'DM02',type:'fill',lv:1,sk:'MIX',text:"If my dad ____ (be) a good cook, he wouldn't have burned the rice last night.",ans:['were'],exp:'แบบ B · นิสัย/ความจริงทั่วไป (ทำอาหารไม่เก่ง) → were · ผลเกิดไปแล้ว (last night) → would have + V3'},
+{id:'DM03',type:'drag',lv:2,sk:'MIX',text:'If I ___ the map last night, we ___ lost now.',bank:['had downloaded','would not be','downloaded','would not have been','will not be'],ans:['had downloaded','would not be'],exp:'แบบ A · last night → had downloaded · now → would not be'},
+{id:'DM04',type:'drag',lv:2,sk:'MIX',text:'If Joe ___ afraid of dogs, he ___ away yesterday.',bank:['were not','would not have run','is not','would not run','did not'],ans:['were not','would not have run'],exp:'แบบ B · เขากลัวหมาอยู่แล้ว (ปัจจุบัน) → were not · yesterday → would not have run'},
+{id:'DM05',type:'order',lv:2,sk:'MIX',scene:'🦷 ถ้าตอนเด็กฉันแปรงฟันทุกวัน ตอนนี้ฉันคงไม่ปวดฟัน',chunks:['If I','had brushed','my teeth as a child,','I',"wouldn't have",'a toothache','now.'],extra:['brushed',"wouldn't have had"],exp:'แบบ A · อดีต had brushed → ตอนนี้ wouldn\'t have (have = มี เป็น V1 ไม่ใช่ have + V3)'},
+{id:'DM06',type:'order',lv:3,sk:'MIX',scene:'🏊 ถ้าเขาว่ายน้ำเป็น เมื่อวานเขาคงกระโดดลงไปช่วยเด็กคนนั้นแล้ว',chunks:['If he','could swim,','he','would have jumped','in and saved','the boy','yesterday.'],extra:['can swim,','would jump'],exp:'แบบ B · ความสามารถตอนนี้ → could swim · ผลเมื่อวาน → would have jumped'},
+{id:'DM07',type:'errfix',lv:3,sk:'MIX',text:'If she [A|had slept] earlier last night, she [B|would have been] [C|full of energy] [D|right now].',ans:'B',fix:['would be'],exp:'right now = ผลปัจจุบัน → would + V1 → would be'},
+{id:'DM08',type:'mfill',lv:2,sk:'MIX',lines:[{w:'A',t:'Why are you so broke this week? 💸'},{w:'B',t:'If I ____ (not / buy) those shoes last Friday, I ____ (have) some money now.'}],ans:[["hadn't bought"],['would have']],exp:'แบบ A · last Friday → hadn\'t bought · now → would have'},
+{id:'DM09',type:'mfill',lv:3,sk:'MIX',lines:[{w:'N',t:'Pete is very forgetful. Yesterday he left his bag on the train. 🎒'},{w:'N',t:'"If I ____ (not / be) so forgetful, I ____ (not / leave) my bag there yesterday. And if I ____ (check) my seat before I got off, I would have my bag with me now."'}],ans:[["weren't"],["wouldn't have left"],['had checked']],exp:'ประโยคแรกแบบ B: weren\'t / wouldn\'t have left · ประโยคหลังแบบ A: had checked → would have (มี) … now'},
+{id:'DM10',type:'swipe',lv:2,sk:'MIX',text:"If Ann hadn't missed her flight, she would be in London now.",st:[['Ann missed her flight.',true],['Ann is in London now.',false],['The if-part talks about the past.',true]],exp:'แบบ A · ความจริง: ตกเครื่องไปแล้ว → ตอนนี้จึงไม่ได้อยู่ลอนดอน'},
+{id:'DM11',type:'match',lv:3,sk:'MIX',prompt:'จับคู่ให้ความหมายและเวลาถูกต้อง (Mixed)',pairs:[['If I had learned to drive,','I would take you there now.'],['If he were braver,','he would have told her the truth last night.'],['If they had watered the garden,','the flowers would still be alive.'],["If she weren't allergic to nuts,",'she would have tried that cake yesterday.']],exp:'had + V3 → ผลตอนนี้ (would + V1) · were/weren\'t → ผลในอดีต (would have + V3)'},
+{id:'DM12',type:'fill',lv:3,sk:'MIX',wide:1,text:"He didn't wear a coat this morning, so he is cold now.",stem:'If he',ans:["had worn a coat this morning, he wouldn't be cold now","had worn a coat, he wouldn't be cold now"],exp:'อดีต (ลบ) → had worn · ปัจจุบัน (บวก) → wouldn\'t be … now'}
 ];
 BANK.push(...DRILL);
 const DRILL_T = {
   p14:{key:'p14',no:14,icon:'🧪',short:'0',kind:'0',title:'ฝึก Zero',sub:'ความจริงเสมอ',formula:'If + V1, V1',ids:[]},
   p15:{key:'p15',no:15,icon:'🌦️',short:'1',kind:'1',title:'ฝึก Type 1',sub:'เป็นไปได้ในอนาคต',formula:'If + V1, will + V1',ids:[]},
   p16:{key:'p16',no:16,icon:'💭',short:'2',kind:'2',title:'ฝึก Type 2',sub:'สมมติปัจจุบัน',formula:'If + V2 / were, would + V1',ids:[]},
-  p17:{key:'p17',no:17,icon:'⏪',short:'3',kind:'3',title:'ฝึก Type 3',sub:'สมมติอดีต · เสียดาย',formula:'If + had V3, would have V3',ids:[]}
+  p17:{key:'p17',no:17,icon:'⏪',short:'3',kind:'3',title:'ฝึก Type 3',sub:'สมมติอดีต · เสียดาย',formula:'If + had V3, would have V3',ids:[]},
+  p18:{key:'p18',no:18,icon:'⏳',short:'M',kind:'M',title:'ฝึก Mixed',sub:'2 ฝั่งคนละเวลา',formula:'A) If + had V3, would + V1\nB) If + V2 / were, would have V3',ids:[]}
 };
 Object.values(DRILL_T).forEach(t=>{ t.ids=DRILL.filter(q=>q.id[1]===t.kind).map(q=>q.id); t.label=t.title; t.drill=true; TESTS[t.key]=t; });
 
@@ -1561,7 +1577,7 @@ function show(id){['home','gate','exam','blitz','result','admin'].forEach(s=>$('
 const BYID = Object.fromEntries(BANK.map(q=>[q.id,q]));
 const TYPE_TH = {mc:'เลือกคำตอบ',fill:'เติมคำ',drag:'ลากคำเติม',order:'เรียงประโยค',error:'หาจุดผิด',match:'จับคู่',errfix:'หาจุดผิด + แก้',sort:'จัดกลุ่ม',rewrite:'เขียนใหม่',detect:'นักสืบชนิดประโยค',mfill:'เติมหลายช่อง',chat:'แชทเติมคำ',story:'เรื่องสั้นเติมคำ',build:'ต่อบล็อกประโยค',ladder:'บันไดแปลงประโยค',swipe:'ปัดการ์ด จริง/ไม่จริง'};
 const ALLP = Object.assign({},PTESTS,ARENA_T,DRILL_T);
-const PKEYS = Object.keys(ALLP).sort((a,b)=>+a.slice(1)-+b.slice(1));   // p1–p13
+const PKEYS = Object.keys(ALLP).sort((a,b)=>+a.slice(1)-+b.slice(1));   // p1–p18
 const ARENA_KEYS = Object.keys(ARENA_T);
 const isPrac = t => /^p\d+$/.test(t||'');
 const pDen = k => TESTS[k].blitz ? TESTS[k].target : TESTS[k].ids.length;
@@ -2546,7 +2562,7 @@ $('#cSend').onclick=adminSendMsg; $('#cInput').onkeydown=e=>{if(e.key==='Enter')
 /* --- admin settings --- */
 const TOGGLES=[['preOpen','เปิดให้ทำ PRE-TEST','ปิด = นักเรียนกดเริ่มไม่ได้'],['postOpen','เปิดให้ทำ POST-TEST','ปิด = นักเรียนกดเริ่มไม่ได้'],
   ['deviceLock','ล็อก 1 ชื่อ = 1 เครื่อง','กันเพื่อนสวมรอยเข้าทำแทน (ปลดได้ที่ปุ่ม 🔓)'],['faceScan','สแกนใบหน้าก่อนสอบ','สแกนไม่ได้ใช้รหัสแทน'],
-  ['antiCheat','ตรวจจับการออกนอกจอ','สลับแท็บ/แอป · คัดลอก · แปลภาษา'],['showReview','แสดงเฉลยหลังส่ง','ปิดไว้ถ้าไม่อยากให้เฉลยรั่วก่อน Post-test'],['pracOpen','เปิด PRACTICE ZONE (แบบฝึกหัด 6 ด่าน)','ไม่มีช้อยส์ · ตรวจทีละข้อ · ทำซ้ำได้'],['drillOpen','เปิด TYPE TRAINING (ฝึก Zero · 1 · 2 · 3)','ฝึกทีละแบบ แบบละ 12 ข้อ (ต้องเปิด Practice ด้วย)'],['arenaOpen','เปิด IF ARENA (ด่าน 7–13)','ด่านเล่นบนเว็บ + Blitz 60 วินาที (ต้องเปิด Practice ด้วย)']];
+  ['antiCheat','ตรวจจับการออกนอกจอ','สลับแท็บ/แอป · คัดลอก · แปลภาษา'],['showReview','แสดงเฉลยหลังส่ง','ปิดไว้ถ้าไม่อยากให้เฉลยรั่วก่อน Post-test'],['pracOpen','เปิด PRACTICE ZONE (แบบฝึกหัด 6 ด่าน)','ไม่มีช้อยส์ · ตรวจทีละข้อ · ทำซ้ำได้'],['drillOpen','เปิด TYPE TRAINING (ฝึก Zero · 1 · 2 · 3 · Mixed)','ฝึกทีละแบบ แบบละ 12 ข้อ (ต้องเปิด Practice ด้วย)'],['arenaOpen','เปิด IF ARENA (ด่าน 7–13)','ด่านเล่นบนเว็บ + Blitz 60 วินาที (ต้องเปิด Practice ด้วย)']];
 function renderSettings(){
   const s=(A.data&&A.data.settings)||S.settings; if(!A.data) return; A.loadedSet=true;
   const tg=TOGGLES.map(([k,t,d])=>`<div class="sw"><div><div class="t">${t}</div><div class="d">${d}</div></div><button class="toggle ${s[k]==='on'?'on':''}" data-k="${k}" aria-label="${t}"><i></i></button></div>`).join('');
@@ -2814,7 +2830,7 @@ function vsIntro(test){ if(!GAME_ON()||!FX_ON()||!S.me)return; const w=WORLD_OF(
   const skip=()=>{ e.remove(); document.removeEventListener('pointerdown',skip,true); document.removeEventListener('keydown',skip,true); }; document.addEventListener('pointerdown',skip,true); document.addEventListener('keydown',skip,true); setTimeout(skip,1500); }
 function ultimate(n){ if(!GAME_ON()||!FX_ON())return; cine('ult',`<div class="ul-b"></div><div class="ul-t">${n>=10?'IF LEGENDARY!':'IF ULTIMATE!'}</div><div class="ul-s">ถูกติดกัน ${n} ข้อ</div>`,1050); SFX.rank(); HAP([30,40,60]); setTimeout(()=>PFX.sparks(innerWidth/2,innerHeight*.42,60,'#FFD23F'),260); }
 function heat(n){ let e=$('#heat'); if(!e){ e=document.createElement('div'); e.id='heat'; document.body.appendChild(e); } e.className=!FX_ON()||n<3?'':n>=8?'h3':n>=5?'h2':'h1'; }
-function koFx(el,w){ if(!FX_ON())return; const p=centerOf(el), C={w0:['#C9F6FC','#5CC7DA','#1C93A8'],w1:['#8C93B8','#5B6190','#FFD23F'],w2:['#E4DAFF','#A98BF7','#5B3FD0'],w3:['#FFE9A8','#E9B44C','#E8484B'],ink:['#4FC4B5','#167F78','#E9B44C'],night:['#A18CFF','#FF7A6B','#38BDF8']}[w]; cine('flash','',260); PFX.shards(p.x,p.y,46,C); setTimeout(()=>PFX.coins(p.x,p.y,26),160); HAP([60,50,120]); }
+function koFx(el,w){ if(!FX_ON())return; const p=centerOf(el), C={w0:['#C9F6FC','#5CC7DA','#1C93A8'],w1:['#8C93B8','#5B6190','#FFD23F'],w2:['#E4DAFF','#A98BF7','#5B3FD0'],w3:['#FFE9A8','#E9B44C','#E8484B'],wM:['#FFD9E6','#E9A92E','#D93A78'],ink:['#4FC4B5','#167F78','#E9B44C'],night:['#A18CFF','#FF7A6B','#38BDF8']}[w]; cine('flash','',260); PFX.shards(p.x,p.y,46,C); setTimeout(()=>PFX.coins(p.x,p.y,26),160); HAP([60,50,120]); }
 
 /* ================= HERO : ละอองทองโคจรรอบเหรียญ ================= */
 (()=>{ const m=$('#heroMedal'); if(!m)return; const cv=document.createElement('canvas'); cv.className='orbit'; cv.setAttribute('aria-hidden','true'); m.appendChild(cv); const cx=cv.getContext&&cv.getContext('2d'); if(!cx)return;
@@ -2851,17 +2867,20 @@ const BOSS = {
   svg:()=>bossWrap('w2',grad('bg2','#E4DAFF','#A98BF7','#5B3FD0'),`<path d="M46 150V88a54 54 0 0 1 108 0v62q-9 16-18 0t-18 0-18 0-18 0-18 0-18 0z" fill="url(#bg2)"/><path d="M58 88a42 42 0 0 1 22-34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M50 62Q80 8 150 20q18 6 12 30-14-18-28-14 14 10 16 26-50-22-100 0z" fill="#3A2699"/><path d="M50 62q50-22 100 0l0 10q-50-20-100 0z" fill="#FFE08A"/><path d="M163 44l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="#FFD23F"/><path d="M40 104q-18 4-22 22 16 2 26-8z" fill="#A98BF7"/><path d="M160 104q18 4 22 22-16 2-26-8z" fill="#7A5CE6"/>${bossFace(96,21,12)}`)},
  w3:{name:'นาฬิการีไวนด์',col:'#2563EB',say:{hi:'If you had come earlier, you would have seen my trap!',hit:['If I had moved, you would have missed!','If I had slept well, I would have dodged!'],no:['If you had checked, you would have hit me!','If you had waited, you would have known!'],low:'If I had trained harder…',die:'If I had run faster, I would have escaped!'},
   svg:()=>bossWrap('w3',grad('bg3','#FFE9A8','#E9B44C','#A56A12'),`<path d="M70 150l-14 18h22zM130 150l14 18h-22z" fill="#8A5A0E"/><circle cx="58" cy="34" r="20" fill="#E8484B"/><circle cx="142" cy="34" r="20" fill="#C93438"/><path d="M46 28a14 14 0 0 1 12-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><rect x="94" y="8" width="12" height="20" rx="5" fill="#8A5A0E"/><circle cx="100" cy="96" r="66" fill="url(#bg3)"/><circle cx="100" cy="96" r="53" fill="#FFFDF6"/><g stroke="#8A5A0E" stroke-width="4" stroke-linecap="round">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*Math.PI/6,c=Math.cos(a),s=Math.sin(a);return `<path d="M${(100+c*44).toFixed(1)} ${(96+s*44).toFixed(1)}L${(100+c*(i%3?48:50)).toFixed(1)} ${(96+s*(i%3?48:50)).toFixed(1)}"/>`}).join('')}</g><g class="b-hand"><path d="M100 96V54" stroke="#2563EB" stroke-width="5" stroke-linecap="round" opacity=".55"/></g><g class="b-hand2"><path d="M100 96h28" stroke="#E8484B" stroke-width="5" stroke-linecap="round" opacity=".5"/></g><path d="M34 100q-20-2-24 16" stroke="#8A5A0E" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M166 100q20-2 24 16" stroke="#8A5A0E" stroke-width="8" fill="none" stroke-linecap="round"/>${bossFace(92,20,11)}`)},
+ wM:{name:'นาฬิกาทรายมิกซ์ซ่า',col:'#D93A78',say:{hi:'If you had met me before, you would be scared now!',hit:['If I had blocked that, I would be smiling now!','If I were faster, I would have escaped!'],no:['If you had checked the time, you would be winning now!','If you were careful, you would have seen it!'],low:'If my sand runs out, I am finished…',die:'If I had saved some sand, I would still be here!'},
+  svg:()=>bossWrap('wM',grad('bg6','#FFF6DC','#FFD9E6','#F08BB0'),`<path d="M44 26h112q0 44-40 62 40 18 40 66H44q0-48 40-66-40-18-40-62z" fill="url(#bg6)" stroke="#D93A78" stroke-width="5" stroke-linejoin="round"/><path d="M54 142q6-34 46-44 40 10 46 44z" fill="#E9A92E"/><path d="M97 84h6v22h-6z" fill="#E9A92E"/><path d="M56 34h16q-2 20 8 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><rect x="32" y="10" width="136" height="18" rx="9" fill="#8E2456"/><rect x="32" y="148" width="136" height="18" rx="9" fill="#8E2456"/><rect x="40" y="13" width="70" height="5" rx="2.5" fill="#fff" opacity=".35"/><path d="M42 92q-22-4-30 14M158 92q22-4 30 14" stroke="#8E2456" stroke-width="9" fill="none" stroke-linecap="round"/>${bossFace(50,20,11,{brow:'#5A1236'})}`)},
  ink:{name:'หมึกป่วนไวยากรณ์',col:'#0E7F73',say:{hi:'If you write carelessly, I grow!',hit:['If you keep writing well, I will fade!','If you check the verb, I shrink!'],no:['If you forget the comma, I will smile!','If verbs were easy, I would be jobless!'],low:'If I lose more ink, I will dry up…',die:'If you had made more mistakes, I would have won!'},
   svg:()=>bossWrap('ink',grad('bg4','#4FC4B5','#167F78','#0A3F4A'),`<path d="M100 40c30 0 40 14 46 30 4 12 24 8 26 24s-20 14-18 28 20 20 10 32-30-4-42 4-32 12-46 4-32 6-40-6 10-18 8-32S14 104 24 88s24-4 30-18 16-30 46-30z" fill="url(#bg4)"/><circle cx="26" cy="60" r="8" fill="#167F78"/><circle cx="176" cy="66" r="6" fill="#167F78"/><circle cx="184" cy="140" r="5" fill="#0A3F4A"/><path d="M60 74q8-16 26-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/><path d="M78 46Q80 24 100 2q20 22 22 44-22 8-44 0z" fill="#E9B44C"/><path d="M100 2v28" stroke="#8A5A0E" stroke-width="3"/><circle cx="100" cy="32" r="4.5" fill="#8A5A0E"/><path d="M78 46q22 8 44 0v8q-22 8-44 0z" fill="#B7831F"/>${bossFace(98,22,13,{brow:'#062C33'})}`)},
  night:{name:'ราชาบล็อกกับดัก',col:'#7C5CFF',say:{hi:'If you trust me, you will fall into my trap!',hit:['If I had one more block, I would stand!','If you hit my crown, I will be angry!'],no:['If you had looked twice, you would have seen it!','If it looks easy, it is a trap!'],low:'If my tower falls, I will lose my crown…',die:'If I had been honest, I would still be king!'},
   svg:()=>bossWrap('night',grad('bg5','#A18CFF','#5B40D2','#2A1A6E'),`<rect x="38" y="128" width="60" height="36" rx="9" fill="#FF7A6B"/><rect x="102" y="128" width="60" height="36" rx="9" fill="#38BDF8"/><text x="68" y="152" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="700" font-size="18" fill="#fff">will</text><text x="132" y="152" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="700" font-size="18" fill="#fff">had</text><rect x="44" y="48" width="112" height="80" rx="20" fill="url(#bg5)"/><path d="M58 62q4-8 14-8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/><rect x="18" y="80" width="24" height="30" rx="8" fill="#5B40D2"/><rect x="158" y="80" width="24" height="30" rx="8" fill="#3A2699"/><path d="M60 50V16l20 16L100 6l20 26 20-16v34z" fill="#FFD23F"/><path d="M60 42h80v8H60z" fill="#E09A1C"/><circle cx="100" cy="30" r="5" fill="#E8484B"/><circle cx="76" cy="38" r="3.5" fill="#38BDF8"/><circle cx="124" cy="38" r="3.5" fill="#38BDF8"/>${bossFace(86,24,13)}`)}
 };
-/* การ์ดเคล็ดวิชา 17 ใบ : g = ตัวอักษรใหญ่บนหน้าการ์ด */
+/* การ์ดเคล็ดวิชา 18 ใบ : g = ตัวอักษรใหญ่บนหน้าการ์ด */
 const CARDS = {
  p14:{n:'ความจริงเสมอ',g:'0',f:'If + V1, V1',ex:'If you mix blue and yellow paint, you get green.',tip:'พูดความจริงหรือเรื่องที่เกิดทุกครั้ง ใช้ When แทน If ได้ความหมายเดิม'},
  p15:{n:'เป็นไปได้จริง',g:'1',f:'If + V1, will + V1',ex:'If I finish early, I will join you.',tip:'เรื่องที่อาจเกิดขึ้นได้ในอนาคต มองหา tomorrow / tonight / next week'},
  p16:{n:'โลกสมมติ',g:'2',f:'If + V2, would + V1',ex:'If I had a robot, it would clean my room.',tip:'V2 ในที่นี้ไม่ใช่อดีต แต่บอกว่าไม่จริงในตอนนี้'},
  p17:{n:'ย้อนเวลา',g:'3',f:'If + had V3, would have V3',ex:'If we had saved seats, we would have sat together.',tip:'เรื่องจบไปแล้วแก้ไม่ได้ ใช้พูดถึงความเสียดายในอดีต'},
+ p18:{n:'คิดทีละฝั่ง',g:'M',f:'Mixed = 2 ฝั่งคนละเวลา',ex:'If I had booked a seat, I would be on the train now.',tip:'อย่าเดาจากฝั่งเดียว ถามทีละฝั่งว่าเกิดเมื่อไร แล้วเลือกกริยาตามเวลาของฝั่งนั้น'},
  p1:{n:'ห้าม will หลัง if',g:'will',s:1,f:'If + V1  ✗ If + will',ex:'If it snows, the road will close.',tip:'พูดถึงอนาคตก็จริง แต่ฝั่ง if ใช้ V1 เสมอ ให้ will อยู่ฝั่งผลเท่านั้น'},
  p2:{n:'กฎของ comma',g:',',f:'If …, ผล  |  ผล if …',ex:'I will wait if you are late. / If you are late, I will wait.',tip:'If ขึ้นก่อนต้องมี comma ถ้าผลขึ้นก่อนไม่ต้องมี'},
  p3:{n:'Unless',g:'≠ not',f:'Unless = If … not',ex:'Unless you save the file, you will lose it.',tip:'Unless มีความหมายปฏิเสธในตัวแล้ว ห้ามใส่ not ซ้ำ'},
@@ -2876,7 +2895,7 @@ const CARDS = {
  p12:{n:'in case เผื่อไว้ก่อน',g:'in case',f:'ทำไว้ก่อน + in case + V1',ex:'Bring a jacket in case the room is cold.',tip:'in case คือเตรียมไว้ก่อนเกิดเรื่อง ส่วน if คือรอให้เกิดแล้วค่อยทำ'},
  p13:{n:'มีข้อแม้',g:'as long as',f:'provided that / as long as + V1',ex:'You can stay as long as you keep quiet.',tip:'แปลว่า “โดยมีเงื่อนไขว่า” ใช้กริยาเหมือนฝั่ง if ของ Type 1'}
 };
-const CARD_KEYS = ['p14','p15','p16','p17','p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12','p13'];
+const CARD_KEYS = ['p14','p15','p16','p17','p18','p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12','p13'];
 const RANKS = [[0,'ผู้เริ่มเดินทาง','ROOKIE','#8C95A8','#5E667A'],[4,'ศิษย์ฝึกหัด','APPRENTICE','#D08A4E','#8E5426'],[10,'นักสำรวจ','EXPLORER','#1FB39F','#0B6E62'],[18,'อัศวินไวยากรณ์','KNIGHT','#3B82F6','#1E40AF'],[27,'ปรมาจารย์','MASTER','#8B6CFF','#4B2FB8'],[37,'แชมเปี้ยน','CHAMPION','#FF5C7A','#A81C46'],[48,'ตำนาน IF','LEGEND','#FFC93C','#B7791A']];
 const FORTUNES = [
  ['0','If you smile, people smile back.','ถ้าเรายิ้ม คนอื่นก็ยิ้มตอบ'],['0','If you practise a little every day, English gets easier.','ฝึกวันละนิด ภาษาอังกฤษก็ง่ายขึ้น'],['0','If you sleep well, your brain remembers more.','นอนให้พอ สมองจำได้มากขึ้น'],
@@ -2891,20 +2910,21 @@ function rankIdx(sum){ let r=0; RANKS.forEach((x,i)=>{ if(sum>=x[0]) r=i; }); re
 function gameSnap(){ const st={}; let sum=0; PKEYS.forEach(k=>{ st[k]=lvStars(k); sum+=st[k]; }); return {st,sum,rank:rankIdx(sum),bd:badges().filter(b=>b.on).map(b=>b.id)}; }
 function badges(){
   const R=k=>S.me?S.records[k]:null, B=k=>pBest(R(k)), done=ks=>ks.every(k=>B(k)!=null), st=(ks,n)=>ks.every(k=>lvStars(k)>=n);
-  const sheet=Object.keys(PTESTS), ar=ARENA_KEYS.filter(k=>k!=='p13'), any=f=>PKEYS.some(f), cnt=(ks,f)=>ks.filter(f).length;
+  const D4=DRILL_KEYS.slice(0,4), sheet=Object.keys(PTESTS), ar=ARENA_KEYS.filter(k=>k!=='p13'), any=f=>PKEYS.some(f), cnt=(ks,f)=>ks.filter(f).length;
   return [
    {id:'first',i:'👣',n:'ก้าวแรก',d:'ทำจบ 1 ด่าน',on:any(k=>B(k)!=null)},
    {id:'perfect',i:'💯',n:'ไร้ที่ติ',d:'ทำถูกทุกข้อในด่านใดก็ได้',on:PKEYS.some(k=>k!=='p13'&&B(k)!=null&&B(k)>=pDen(k))},
    {id:'again',i:'🔁',n:'ไม่ยอมแพ้',d:'ฝึกด่านเดิมครบ 3 ครั้ง',on:any(k=>R(k)&&+R(k).attempt>=3&&B(k)!=null)},
-   {id:'four',i:'🧭',n:'ครบ 4 แบบ',d:'จบ TYPE TRAINING ครบ 4 ชุด',on:done(DRILL_KEYS),p:[cnt(DRILL_KEYS,k=>B(k)!=null),4]},
-   {id:'four3',i:'🥇',n:'เทรนเนอร์ทอง',d:'3 ดาวครบ 4 ชุดใน TYPE TRAINING',on:st(DRILL_KEYS,3),p:[cnt(DRILL_KEYS,k=>lvStars(k)>=3),4]},
+   {id:'four',i:'🧭',n:'ครบ 4 แบบ',d:'จบชุดฝึก Zero · 1 · 2 · 3',on:done(D4),p:[cnt(D4,k=>B(k)!=null),4]},
+   {id:'four3',i:'🥇',n:'เทรนเนอร์ทอง',d:'3 ดาวทั้งชุด Zero · 1 · 2 · 3',on:st(D4,3),p:[cnt(D4,k=>lvStars(k)>=3),4]},
+   {id:'mix',i:'⏳',n:'นักข้ามเวลา',d:'2 ดาวขึ้นไปในชุดฝึก Mixed',on:lvStars('p18')>=2},
    {id:'sheet',i:'🏋️',n:'นักฝึกตัวจริง',d:'จบ PRACTICE ZONE ครบ 6 ด่าน',on:done(sheet),p:[cnt(sheet,k=>B(k)!=null),6]},
    {id:'sheet2',i:'🛡️',n:'ผู้พิชิตชีท',d:'2 ดาวขึ้นไปทุกด่านใน PRACTICE ZONE',on:st(sheet,2),p:[cnt(sheet,k=>lvStars(k)>=2),6]},
    {id:'arena',i:'🗺️',n:'นักผจญภัย',d:'จบ IF ARENA ด่าน 7–12',on:done(ar),p:[cnt(ar,k=>B(k)!=null),6]},
    {id:'blitz',i:'⚡',n:'สายฟ้า',d:'Blitz 14 คะแนนขึ้นไป',on:(B('p13')||0)>=14,p:[Math.min(14,B('p13')||0),14]},
    {id:'blitz2',i:'🌩️',n:'เทพสายฟ้า',d:'Blitz 20 คะแนนขึ้นไป',on:(B('p13')||0)>=20,p:[Math.min(20,B('p13')||0),20]},
    {id:'post',i:'🎓',n:'ผ่าน POST-TEST',d:'สอบ Post-test ผ่าน',on:!!(R('post')&&R('post').passed==='yes')},
-   {id:'all',i:'👑',n:'นักสะสม',d:'ได้การ์ดเคล็ดวิชาครบ 17 ใบ',on:PKEYS.every(k=>lvStars(k)>=1),p:[cnt(PKEYS,k=>lvStars(k)>=1),PKEYS.length]}
+   {id:'all',i:'👑',n:'นักสะสม',d:'ได้การ์ดเคล็ดวิชาครบ '+PKEYS.length+' ใบ',on:PKEYS.every(k=>lvStars(k)>=1),p:[cnt(PKEYS,k=>lvStars(k)>=1),PKEYS.length]}
   ];
 }
 /* ---- rank emblem ---- */
@@ -3001,6 +3021,7 @@ const tile=(s,w,h)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="h
 const WTILE={ w0:()=>tile([[40,60,16],[150,20,9],[250,110,22],[90,190,11],[300,230,14],[200,270,8]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff" fill-opacity=".5" stroke="#5CC7DA" stroke-opacity=".55" stroke-width="2"/><circle cx="${b[0]-b[2]*.35}" cy="${b[1]-b[2]*.35}" r="${b[2]*.2}" fill="#fff"/>`).join(''),340,300),
  w1:()=>tile([[20,10],[90,70],[160,30],[230,110],[300,60],[50,170],[130,210],[210,240],[280,190]].map(b=>`<path d="M${b[0]} ${b[1]}l-7 26" stroke="#4BA3E3" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>`).join(''),340,300),
  w2:()=>tile([[40,40,7],[170,90,10],[280,30,6],[100,190,9],[240,220,7],[310,150,5]].map(b=>`<path d="M${b[0]} ${b[1]-b[2]}Q${b[0]} ${b[1]} ${b[0]+b[2]} ${b[1]}Q${b[0]} ${b[1]} ${b[0]} ${b[1]+b[2]}Q${b[0]} ${b[1]} ${b[0]-b[2]} ${b[1]}Q${b[0]} ${b[1]} ${b[0]} ${b[1]-b[2]}z" fill="#8B6CFF" fill-opacity=".45"/>`).join(''),340,300),
+ wM:()=>tile([[30,20,4],[90,120,3],[140,60,5],[200,200,4],[250,90,3],[310,30,5],[60,240,5],[170,270,3],[290,170,4]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#D99A2B" fill-opacity=".5"/>`).join('')+'<text x="96" y="44" font-family="sans-serif" font-weight="700" font-size="22" fill="#B7791A" fill-opacity=".16">then</text><text x="212" y="150" font-family="sans-serif" font-weight="700" font-size="22" fill="#D93A78" fill-opacity=".16">now</text>',340,300),
  ink:()=>tile([[40,50,'if'],[190,110,'would'],[270,30,'had'],[70,200,'will'],[230,240,'were']].map(b=>`<text x="${b[0]}" y="${b[1]}" font-family="sans-serif" font-weight="700" font-size="26" fill="#0E9F8E" fill-opacity=".13">${b[2]}</text>`).join(''),340,300) };
 WTILE.night=()=>tile([[40,40,2],[170,90,2.6],[280,30,1.6],[100,190,2.2],[240,220,2],[310,150,1.6],[20,260,1.5],[140,280,1.8]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff" fill-opacity=".8"/>`).join(''),340,300);
 function setWorld(w){ const e=$('#world'); if(!e||e._w===w)return; e._w=w; e.className='world'+(w?' on '+w:''); if(!w){ e.innerHTML=''; return; }
